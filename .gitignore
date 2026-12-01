@@ -1,0 +1,9 @@
+.venv/
+.runtime/
+__pycache__/
+.env*
+.railway/
+.vercel/
+data/
+references/
+.vercel
