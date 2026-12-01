@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e2e1b">
+  <title>ตรวจข้าวเปลือก | คัดข้าว</title>
+  <meta name="description" content="ตรวจพันธุ์และสภาพข้าวเปลือกรายเมล็ดจากกล้อง รูปภาพ หรือวิดีโอ">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;700;800&family=Sarabun:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/screen.css">
+  <script defer src="/assets/screen.js"></script>
+</head>
+<body class="scan-page">
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <a class="brand" aria-label="คัดข้าว หน้าแรก" href="/"><span class="brand-mark" aria-hidden="true"><span></span></span><strong>คัดข้าว</strong></a>
+      <div class="header-help"><details><summary>วิธีถ่ายให้แม่น</summary><p>วางเมล็ดแยกกันบนพื้นสีขาวหรือสีอ่อนแบบด้าน แล้วถ่ายจากด้านบนตรงๆ ในที่แสงสม่ำเสมอ ไม่มีเงาทับเมล็ด</p></details></div>
+    </div>
+  </header>
+
+  <main class="frame">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">AI คัดกรองเมล็ดพันธุ์ข้าว</p>
+        <h1>ตรวจข้าวเปลือก</h1>
+        <p class="lede">ดูพันธุ์และสภาพของแต่ละเมล็ดจากกล้องหรือไฟล์ภาพ</p>
+      </div>
+      <div class="supported" aria-label="พันธุ์ที่รองรับ"><strong>กข6</strong><strong>หอมมะลิ 105</strong></div>
+    </section>
+
+    <div class="workbench">
+      <section class="panel source card" aria-labelledby="photo-heading">
+        <div class="panel-heading scanner-heading">
+          <h2 id="photo-heading">พื้นที่ตรวจภาพ</h2>
+          <div class="scan-modes" role="group" aria-label="โหมดตรวจเมล็ด">
+            <button type="button" data-scan-mode="single" aria-pressed="true">ทีละเมล็ด</button>
+            <button type="button" data-scan-mode="batch" aria-pressed="false">หลายเมล็ด</button>
+          </div>
+        </div>
+        <div class="tray">
+          <div id="placeholder" class="placeholder">
+            <div class="sample">
+              <img src="/assets/inspection-sample.jpg" alt="ตัวอย่างเมล็ดข้าวเปลือกบนพื้นเรียบ">
+              <span class="reticle" aria-hidden="true"></span>
+            </div>
+            <div class="sample batch-example" hidden>
+              <img src="/assets/multi-grain-example.jpg" alt="ตัวอย่างการวางเมล็ดหลายเมล็ดแยกกัน">
+            </div>
+            <p id="capture-tip">วางเมล็ดบนพื้นเรียบ แล้วถ่ายจากด้านบน</p>
+          </div>
+          <div id="video-stage" class="preview" hidden>
+            <video id="video-preview" playsinline muted preload="metadata" aria-label="ภาพจากกล้องหรือวิดีโอ"></video>
+            <div id="live-markers" class="markers" aria-hidden="true"></div>
+            <span id="live-badge" class="live-badge" hidden>กล้องสด</span>
+          </div>
+          <div class="preview" id="preview" hidden>
+            <img id="photo-preview" src="/assets/inspection-sample.jpg" alt="ภาพข้าวเปลือกที่เลือก">
+            <div id="markers" class="markers" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="sources" aria-label="แหล่งภาพ">
+          <label class="pick source-side" title="อัปโหลดรูป"><input id="file" type="file" accept="image/jpeg,image/png,image/webp" aria-label="อัปโหลดรูป"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.3"/><path d="M4 17l5-4 3 2 4-5 5 6"/></svg><small>รูปภาพ</small></span></label>
+          <button id="open-camera" class="source-button" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l1.5-2h5L16 6h3a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2z"/><circle cx="12" cy="13" r="3.4"/></svg><span>เปิดกล้อง</span></button>
+          <label class="pick source-side" title="อัปโหลดวิดีโอ"><input id="video-file" type="file" accept="video/*" aria-label="อัปโหลดวิดีโอ"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg><small>วิดีโอ</small></span></label>
+        </div>
+        <div class="action-bar">
+          <div class="media-actions">
+            <label class="pick compact"><input id="camera" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"><span>ถ่ายภาพ</span></label>
+            <label class="pick compact"><input id="record-video" type="file" accept="video/*" capture="environment"><span>ถ่ายวิดีโอ</span></label>
+            <button id="capture-frame" class="secondary" type="button" hidden disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5h4m8 0h4v4m0 6v4h-4m-8 0H4v-4M4 12h16"/></svg> เลือกเฟรม</button>
+            <button id="toggle-live" class="secondary icon-action" type="button" hidden aria-pressed="false" title="วิเคราะห์สด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="pause-shape" d="M9 5v14m6-14v14"/><path class="play-shape" d="M9 5l10 7-10 7z"/></svg><span class="control-label">วิเคราะห์สด</span></button>
+            <button id="record-camera" class="secondary icon-action" type="button" hidden title="บันทึกคลิป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/></svg><span class="control-label">บันทึกคลิป</span></button>
+            <button id="close-camera" class="secondary icon-action" type="button" hidden title="ปิดกล้อง"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg><span class="control-label">ปิดกล้อง</span></button>
+          </div>
+          <button id="screen" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5h4m8 0h4v4m0 6v4h-4m-8 0H4v-4M4 12h16"/></svg> วิเคราะห์ภาพ</button>
+        </div>
+        <p id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel output card" aria-labelledby="result-heading">
+        <div class="panel-heading"><h2 id="result-heading">ผลคัดกรอง</h2></div>
+        <div id="empty" class="empty-results">
+          <img src="/assets/rice-hand.jpg" alt="" class="empty-art">
+          <strong>ยังไม่มีผลตรวจ</strong>
+          <p>เลือกรูป เปิดกล้อง หรืออัปโหลดวิดีโอ แล้วกด “วิเคราะห์ภาพ”</p>
+        </div>
+        <div id="results" hidden>
+          <div class="summary">
+            <div class="result-head"><p id="count" class="result-count"></p><span id="result-mode" hidden>หลายเมล็ด</span></div>
+            <dl class="variety-counts" id="variety-counts">
+              <div class="stat rd6"><dt>กข6</dt><dd id="total-rd6">0</dd></div>
+              <div class="stat kdml"><dt>หอมมะลิ 105</dt><dd id="total-kdml105">0</dd></div>
+              <div class="stat unsure"><dt>ไม่แน่ใจ</dt><dd id="total-uncertain">0</dd></div>
+            </dl>
+          </div>
+          <div id="grain-detail">
+            <div class="result-tools"><h3>ผลรายเมล็ด</h3>
+              <label class="grain-filter" hidden>แสดง
+                <select id="grain-filter">
+                  <option value="all">ทั้งหมด</option>
+                  <option value="uncertain">ไม่แน่ใจ</option>
+                  <option value="bad">สภาพผิดปกติ</option>
+                </select>
+              </label>
+            </div>
+            <p class="row-hint" id="row-hint">แตะหมายเลขเพื่อเน้นกรอบในภาพ</p>
+            <div class="table-wrap">
+              <table><thead><tr><th scope="col">เมล็ด</th><th scope="col">พันธุ์</th><th scope="col">สภาพ</th></tr></thead><tbody id="rows"></tbody></table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="frame"><span>คัดข้าว · ระบบ AI คัดกรองเมล็ดพันธุ์ข้าวเปลือก</span><a href="https://github.com/KNS19/rice-seed-screening">ซอร์สโค้ด (AGPL-3.0)</a></div></footer>
+</body>
+</html>

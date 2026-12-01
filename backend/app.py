@@ -1,6 +1,5 @@
 import io
 import json
-import os
 import time
 from functools import lru_cache
 from pathlib import Path
@@ -9,13 +8,14 @@ from threading import Lock
 import cv2
 import joblib
 import numpy as np
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, request, send_from_directory
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 from vision import balance_light_background, brighten_dim_background, cnn_input, features, locate, prepare
 from yolo_runtime import CONFIDENCE, EMBEDDER_FILES, boxes, representation
 
 ROOT = Path(__file__).resolve().parent
+FRONTEND = ROOT.parent / "frontend"
 MODEL = ROOT / "artifacts" / "screening.joblib"
 QUALITY = ROOT / "artifacts" / "quality.joblib"
 EMBEDDER = ROOT / "artifacts" / "quality-embedding.onnx"
@@ -27,16 +27,12 @@ YOLO_CLASSIFIER = ROOT / "artifacts/yolo-classifier.joblib"
 EMBED_LOCK = Lock()
 CLASSIFICATION_THRESHOLD = 0.70
 cv2.setNumThreads(1)
-app = Flask(__name__)
+# On Vercel the frontend is served as static files; locally and in Docker Flask serves it too.
+app = Flask(__name__, static_folder=str(FRONTEND), static_url_path="")
 app.config["MAX_CONTENT_LENGTH"] = 4 * 1024 * 1024
 app.config["BALANCE_LIGHT_BACKGROUND"] = True
 app.config["RECOVER_DIM_BACKGROUND"] = True
 app.config["SCREEN_PIPELINE"] = "yolo"
-
-
-@app.context_processor
-def public_source():
-    return {"source_url": os.getenv("SOURCE_URL", "")}
 
 
 @lru_cache(maxsize=1)
@@ -81,12 +77,12 @@ def predictions(grains, task, classifier, matrix):
 
 @app.get("/")
 def index():
-    return render_template("welcome.html")
+    return send_from_directory(FRONTEND, "index.html")
 
 
 @app.get("/scan")
 def scan():
-    return render_template("index.html")
+    return send_from_directory(FRONTEND, "scan.html")
 
 
 @app.get("/health")

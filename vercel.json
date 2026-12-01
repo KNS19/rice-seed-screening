@@ -1,10 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "flask",
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": "frontend",
+  "cleanUrls": true,
   "functions": {
-    "app.py": {
-      "includeFiles": "{templates,artifacts,static}/**",
+    "api/index.py": {
+      "includeFiles": "backend/{app.py,vision.py,yolo_runtime.py,artifacts/*.onnx,artifacts/*.joblib,artifacts/*.json}",
       "maxDuration": 30
     }
-  }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index" },
+    { "source": "/health", "destination": "/api/index" }
+  ]
 }

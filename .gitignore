@@ -1,9 +1,18 @@
 .venv/
-.runtime/
 __pycache__/
 .env*
-.railway/
 .vercel/
-data/
-references/
-.vercel
+.railway/
+backend/.runtime/
+backend/data/
+docs/references/
+# experiment outputs stay local; only the models the site loads are tracked
+backend/artifacts/*
+!backend/artifacts/yolo-rice.onnx
+!backend/artifacts/yolo-rice.pt
+!backend/artifacts/yolo-batch.onnx
+!backend/artifacts/yolo-batch.pt
+!backend/artifacts/yolo-batch-config.json
+!backend/artifacts/yolo-classifier.joblib
+!backend/artifacts/quality-embedding.onnx
+.claude/

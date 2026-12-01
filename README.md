@@ -1,36 +1,47 @@
-# Rice Seed Screening
+# คัดข้าว · Rice Seed Screening
 
-Flask web app for screening photos or video frames of Thai paddy. It detects individual grains and reports the cultivar and visible grain condition. Supported cultivars are RD6 and Hom Mali 105.
+Live: https://rice-screening.vercel.app
 
-- Use a photo, a recorded video frame, or the live camera.
-- Choose single-grain or multi-grain detection. YOLOv8n finds candidate grains. MobileNetV3 features and trained classifiers predict cultivar and visible condition.
-- Results below the model-score cutoff are reported as uncertain.
+A web app that screens Thai paddy from a photo, the live camera, or a frame picked from a video. YOLOv8n finds each grain, then a MobileNetV3-Small embedding and scikit-learn classifiers decide the variety (RD6 / KDML105) and whether the grain looks normal. Either decision shows "ไม่แน่ใจ" (uncertain) when the model score is below 0.70. Inference runs on CPU with ONNX through OpenCV.
+
+## Project layout
+
+```
+frontend/         static site served by the CDN
+  index.html      home page
+  scan.html       scanner
+  assets/         screen.css, screen.js, images
+backend/          Flask API and all Python
+  app.py          POST /api/screen, GET /health (also serves frontend/ when run locally)
+  vision.py       image preparation and lighting correction
+  yolo_runtime.py YOLO box decoding and grain embeddings
+  artifacts/      models the site loads (ONNX, joblib, config)
+  *.py            training, comparison and evaluation scripts
+api/index.py      Vercel entry point for the backend
+docs/             evaluation, model comparison, robustness and research notes
+```
+
+`backend/data/` (dataset), `backend/.runtime/` (local packages and caches) and experiment outputs in `backend/artifacts/` stay on the training machine and are not in git.
 
 ## Run locally
 
-Install the dependencies from the repository root, then start Flask.
-
-```sh
-python -m pip install -r requirements.txt
+```powershell
+pip install -r requirements.txt
+cd backend
 python -m flask --app app run --port 5055
 ```
 
-Open http://127.0.0.1:5055. Camera access needs permission and a secure origin such as localhost or HTTPS. Use a top-down view of separated grains under even lighting.
+Open http://127.0.0.1:5055. Camera access needs localhost or HTTPS. For best results, put separated grains on a matte, light background and shoot from above in even light. The live camera sends one frame at a time, at least 600 ms apart.
 
-## Evaluation
+## Deploy
 
-On the existing 140-image test set, the selected pipeline obtained 93.57% cultivar accuracy and 94.19% cultivar macro F1. Visible condition accuracy was 88.57%. The test set represents one capture group, and the web model was selected after reviewing these scores.
+- Vercel (current): `vercel.json` serves `frontend/` as static files and routes `/api/*` and `/health` to `api/index.py`.
+- Any Gunicorn host: `gunicorn --chdir backend --workers 1 --threads 1 --bind 0.0.0.0:$PORT app:app` (see `Procfile` and `Dockerfile`).
 
-The batch detector counted correctly in 29 of 36 held-out composite images with 3–12 grains per image. The composite benchmark measures detection and counting. It does not establish field accuracy for cultivar or visible condition on mixed-grain photos.
+## Retraining
 
-Training scripts are included. Local experiments expect a separate data manifest and grouped splits. The training photos, annotations containing source identifiers, and project slides are kept outside this repository.
-
-## Deployment
-
-The repository includes a Railway Dockerfile and Vercel Flask configuration. Set the environment variable SOURCE_URL to the public repository URL to expose a corresponding-source link in the web interface. The ONNX weights and classifier files in artifacts are required at runtime.
+Run the scripts from `backend/` with the dataset in `backend/data/`: `yolo_train.py`, `export_resnet.py`, `tune_yolo.py`, `compare_yolo.py`, `verify_yolo_boxes.py`, then `release_mobilenet.py` to restore the chosen web model. Results and the model choice are written up in `docs/model-comparison.md`, `docs/evaluation.md` and `docs/multi-grain-evaluation.md`.
 
 ## License
 
-This project is released under the GNU Affero General Public License, version 3. See LICENSE.
-
-The paddy detectors are fine-tuned from [Ultralytics YOLOv8](https://github.com/ultralytics/ultralytics). The feature backbone was initialized using [Torchvision MobileNetV3-Small](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.mobilenet_v3_small.html).
+AGPL-3.0 (YOLOv8 by Ultralytics is AGPL-3.0).
