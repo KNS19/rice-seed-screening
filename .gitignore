@@ -15,4 +15,3 @@ backend/artifacts/*
 !backend/artifacts/yolo-batch-config.json
 !backend/artifacts/yolo-classifier.joblib
 !backend/artifacts/quality-embedding.onnx
-.claude/
