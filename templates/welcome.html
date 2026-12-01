@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf0">
+  <meta name="description" content="ตรวจพันธุ์และสภาพข้าวเปลือก กข6 และหอมมะลิ 105 จากกล้อง รูปภาพ หรือวิดีโอ">
+  <title>คัดข้าว | ตรวจข้าวเปลือก</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='screen.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <a class="brand" aria-label="คัดข้าว หน้าแรก" href="{{ url_for('index') }}"><span class="brand-mark" aria-hidden="true"><span></span></span><strong>คัดข้าว</strong></a>
+    </div>
+  </header>
+  <main class="frame welcome-hero">
+    <h1>ตรวจข้าวเปลือก</h1>
+    <p>ดูพันธุ์และสภาพของเมล็ดจากกล้อง รูปภาพ หรือวิดีโอ</p>
+    <section class="welcome-cultivars" aria-labelledby="supported-heading">
+      <h2 id="supported-heading">พันธุ์ที่รองรับ</h2>
+      <ul><li><strong>กข6</strong><span>ข้าวเหนียว</span></li><li><strong>หอมมะลิ 105</strong><span>ข้าวเจ้า</span></li></ul>
+    </section>
+    <a class="welcome-cta" href="{{ url_for('scan') }}">เริ่มตรวจข้าว</a>
+  </main>
+  {% if source_url %}<footer class="frame source-footer"><a href="{{ source_url }}">ซอร์สโค้ด AGPL-3.0</a></footer>{% endif %}
+</body>
+</html>
